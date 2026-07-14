@@ -1,0 +1,167 @@
+import java.util.Scanner;
+
+class Player {
+    private int lives = 3;
+
+    public int getLives() {
+        return lives;
+    }
+
+    public void loseLife() {
+        lives--;
+    }
+
+    public boolean isAlive() {
+        return lives > 0;
+    }
+}
+
+abstract class Room {
+    public abstract boolean play(Scanner sc);
+}
+
+class Room1 extends Room {
+    public boolean play(Scanner sc) {
+        System.out.println("\n=== Room 1 ===");
+        System.out.println("Which keyword is used to create an object in Java?");
+        System.out.println("1. class");
+        System.out.println("2. new");
+        System.out.println("3. object");
+        System.out.print("Enter choice: ");
+
+        try {
+            int choice = sc.nextInt();
+            return choice == 2;
+        } catch (Exception e) {
+            sc.nextLine();
+            return false;
+        }
+    }
+}
+
+class Room2 extends Room {
+    public boolean play(Scanner sc) {
+        System.out.println("\n=== Room 2 ===");
+        System.out.println("How many times does a do-while loop execute at minimum?");
+        System.out.println("1. 0");
+        System.out.println("2. 1");
+        System.out.println("3. Depends");
+        System.out.print("Enter choice: ");
+
+        try {
+            int choice = sc.nextInt();
+            return choice == 2;
+        } catch (Exception e) {
+            sc.nextLine();
+            return false;
+        }
+    }
+}
+
+class Room3 extends Room {
+    public boolean play(Scanner sc) {
+        System.out.println("\n=== Room 3 ===");
+        System.out.println("Which concept allows one class to inherit another?");
+        System.out.println("1. Polymorphism");
+        System.out.println("2. Encapsulation");
+        System.out.println("3. Inheritance");
+        System.out.print("Enter choice: ");
+
+        try {
+            int choice = sc.nextInt();
+            return choice == 3;
+        } catch (Exception e) {
+            sc.nextLine();
+            return false;
+        }
+    }
+}
+
+class Room4 extends Room {
+    public boolean play(Scanner sc) {
+        System.out.println("\n=== Room 4 ===");
+        System.out.println("Which method is the entry point of every Java program?");
+        System.out.println("1. start()");
+        System.out.println("2. main()");
+        System.out.println("3. run()");
+        System.out.print("Enter choice: ");
+
+        try {
+            int choice = sc.nextInt();
+            return choice == 2;
+        } catch (Exception e) {
+            sc.nextLine();
+            return false;
+        }
+    }
+}
+
+public class EscapeRoomGame {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        Player player = new Player();
+
+        Room[] rooms = {
+                new Room1(),
+                new Room2(),
+                new Room3(),
+                new Room4()
+        };
+
+        while (true) {
+            System.out.println("\n===== ESCAPE ROOM GAME =====");
+            System.out.println("Lives Remaining: " + player.getLives());
+            System.out.println("1. Start Game");
+            System.out.println("2. Exit");
+            System.out.print("Enter choice: ");
+
+            int menuChoice;
+
+            try {
+                menuChoice = sc.nextInt();
+            } catch (Exception e) {
+                System.out.println("Invalid input!");
+                sc.nextLine();
+                continue;
+            }
+
+            if (menuChoice == 2) {
+                System.out.println("Game Exited.");
+                break;
+            }
+
+            if (menuChoice != 1) {
+                System.out.println("Invalid choice!");
+                continue;
+            }
+
+            for (int i = 0; i < rooms.length; i++) {
+
+                if (!player.isAlive())
+                    break;
+
+                boolean correct = rooms[i].play(sc);
+
+                if (correct) {
+                    System.out.println("Correct! Door Unlocked.");
+                } else {
+                    player.loseLife();
+                    System.out.println("Wrong Answer!");
+                    System.out.println("Lives Left: " + player.getLives());
+                }
+            }
+
+            if (player.isAlive()) {
+                System.out.println("\n🎉 Congratulations! You escaped the mysterious room!");
+            } else {
+                System.out.println("\n💀 Game Over! You ran out of lives.");
+            }
+
+            break;
+        }
+
+        sc.close();
+    }
+}
